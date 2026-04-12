@@ -37,13 +37,11 @@ class RunnerService {
     if (data.telefone && !/^\d{11}$/.test(String(data.telefone))) {
       throw new Error('Telefone deve conter DDD seguido de 9 dígitos, apenas números');
     }
-
-    if (data.idade < 18 || data.idade > 65) {
-      throw new Error('Idade não permitida para participar da maratona');
-    }
   }
 
   createRunner(data) {
+    this.validateRunnerData(data);
+
     // Calcular idade a partir de dataNascimento
     const [day, month, year] = data.dataNascimento.split('/').map(Number);
     const birthDate = new Date(year, month - 1, day);
@@ -55,7 +53,10 @@ class RunnerService {
     }
     data.idade = age;
 
-    this.validateRunnerData(data);
+    if (data.idade < 18 || data.idade > 65) {
+      throw new Error('Idade não permitida para participar da maratona');
+    }
+
     const runner = new Runner(data);
     this.runners.push(runner);
     return runner;
