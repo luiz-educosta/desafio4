@@ -30,6 +30,17 @@ class RunnerService {
       throw new Error('Formato de data de nascimento inválido. Use dd/mm/aaaa');
     }
 
+    // Calcular idade a partir de dataNascimento
+    const [day, month, year] = data.dataNascimento.split('/').map(Number);
+    const birthDate = new Date(year, month - 1, day);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    data.idade = age;
+
     if (data.genero && typeof data.genero === 'string' && !/^(feminino|masculino)$/i.test(data.genero)) {
       throw new Error('Gênero deve ser feminino ou masculino');
     }
@@ -44,17 +55,6 @@ class RunnerService {
   }
 
   createRunner(data) {
-    // Calcular idade a partir de dataNascimento
-    const [day, month, year] = data.dataNascimento.split('/').map(Number);
-    const birthDate = new Date(year, month - 1, day);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-    }
-    data.idade = age;
-
     this.validateRunnerData(data);
     const runner = new Runner(data);
     this.runners.push(runner);

@@ -1,5 +1,11 @@
 # Marathon Runner API
 
+## Desafio #4: Construção e Teste de uma API de Cadastro
+
+Este projeto apresenta a solução desenvolvida em equipe para o **Desafio #4** da **Mentoria 2.0**. O objetivo foi utilizar **IA generativa** para construir uma API voltada ao cadastro de corredores de maratona, incluindo a definição de regras de negócio e critérios de aceitação (como idade mínima e categorias).
+
+Além da implementação da rota de criação, foram desenvolvidos **testes automatizados**, com apoio de IA, para validar os cenários e garantir que a API cumpra todas as regras antes de armazenar os dados.
+
 API REST para cadastro de corredores de maratona desenvolvida em Node.js com Express.
 
 ## Funcionalidades
@@ -8,6 +14,30 @@ API REST para cadastro de corredores de maratona desenvolvida em Node.js com Exp
 - Cálculo automático da categoria baseado no tempo estimado (kmHora)
 - Documentação interativa com Swagger
 - Armazenamento em memória
+
+## Estrutura do Projeto
+
+```
+marathon-runner-api/
+├── src/
+│   ├── app.js              # Configuração principal da aplicação Express
+│   ├── server.js           # Inicialização do servidor
+│   ├── controllers/
+│   │   └── RunnerController.js  # Controlador para operações de corredores
+│   ├── models/
+│   │   └── Runner.js       # Modelo de dados do corredor
+│   ├── routes/
+│   │   └── runners.js      # Definições das rotas da API
+│   └── services/
+│       └── RunnerService.js # Lógica de negócio e validações
+├── test/
+│   └── runners/
+│       ├── fixtures.js     # Dados de teste isolados
+│       └── runners.test.js # Testes funcionais da API
+├── .mocharc.js             # Configuração do Mocha para testes
+├── package.json            # Dependências e scripts do projeto
+└── README.md               # Documentação do projeto
+```
 
 ## Instalação
 
@@ -26,7 +56,33 @@ API REST para cadastro de corredores de maratona desenvolvida em Node.js com Exp
    npm run dev
    ```
 
-3. Acesse a documentação Swagger em: http://localhost:3000/api-docs
+3. Execute os testes:
+   ```bash
+   npm test
+   ```
+
+4. Acesse a documentação Swagger em: http://localhost:3000/api-docs
+
+## Testes
+
+A API inclui testes funcionais automatizados usando Mocha, Supertest e Chai.
+
+Para executar os testes:
+```bash
+npm test
+```
+
+Os testes cobrem:
+- Casos de sucesso com dados válidos
+- Validação de campos obrigatórios
+- Validações de formato (email, data, telefone, etc.)
+- Cálculo automático de idade e categoria
+- Tratamento de erros com status 400
+
+Estrutura dos testes:
+- `test/runners/` - Testes para o endpoint `/api/runners`
+- `test/runners/fixtures.js` - Dados de teste isolados
+- `test/runners/runners.test.js` - Casos de teste
 
 ## Endpoint
 
@@ -78,3 +134,22 @@ Cadastra um novo corredor.
 - **Verde**: até 4 horas
 - **Amarelo**: entre 4 e 5 horas
 - **Azul**: acima de 5 horas
+
+
+## Participantes do Desafio
+
+- **Nome:** Luiz Eduardo Costa Rodrigues  
+  **LinkedIn:** https://www.linkedin.com/in/luizeduardo-qa  
+  **GitHub:** https://github.com/luiz-educosta
+
+- **Nome:** Alícia de Almeida Maia  
+  **LinkedIn:** https://www.linkedin.com/in/dev-maia/  
+  **GitHub:** https://github.com/Ali-Maia
+
+- **Nome:** Isabela Cristina de Castro Campos  
+  **LinkedIn:** www.linkedin.com/in/isabela-campos-77b19924  
+  **GitHub:** https://github.com/IskbelaCampos
+
+- **Nome:** Leticia Portella  
+  **LinkedIn:**  
+  **GitHub:** https://github.com/leticiaportella97-jpg
